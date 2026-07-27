@@ -1,0 +1,535 @@
+/* ==========================================
+   1. VARIÁVEIS DE DESIGN E TEMAS (CSS3)
+   ========================================== */
+   :root {
+    /* Tema Padrão (Cores Suaves, Amigáveis e de Alto Contraste) */
+    --fundo-principal: #f4f7f6;
+    --fundo-cartao: #ffffff;
+    --texto-principal: #1a2530;
+    --texto-secundario: #4a5568;
+    --cor-marca: #0284c7;
+    --cor-marca-foco: #0369a1;
+    --cor-destaque-verde: #15803d;
+    --cor-destaque-vermelho: #b91c1c;
+    --fundo-alerta: #fef3c7;
+    --borda-alerta: #d97706;
+    --texto-alerta: #78350f;
+    --raio-borda: 16px;
+    --escala-fonte: 1rem;
+    --familia-fonte: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mecanismo de Alto Contraste via CSS puro (Hack de Caixa de Seleção) */
+#alternador-contraste:checked ~ * {
+    --fundo-principal: #000000;
+    --fundo-cartao: #121212;
+    --texto-principal: #ffffff;
+    --texto-secundario: #e0e0e0;
+    --cor-marca: #ffff00;
+    --cor-marca-foco: #ffff80;
+    --cor-destaque-verde: #00ff00;
+    --cor-destaque-vermelho: #ff0000;
+    --fundo-alerta: #333300;
+    --borda-alerta: #ffff00;
+    --texto-alerta: #ffff00;
+    --sombra: 0 0 0 2px #ffffff;
+}
+
+/* Mecanismo de Escala de Fonte via CSS puro */
+#fonte-normal:checked ~ * { --escala-fonte: 1rem; }
+#fonte-media:checked ~ * { --escala-fonte: 1.2rem; }
+#fonte-grande:checked ~ * { --escala-fonte: 1.4rem; }
+
+/* ==========================================
+   2. ESTILOS GERAIS DE ACESSIBILIDADE
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--familia-fonte);
+    background-color: var(--fundo-principal);
+    color: var(--texto-principal);
+    font-size: calc(var(--escala-fonte) * 1.15);
+    line-height: 1.6;
+    transition: var(--transicao);
+    padding-bottom: 80px;
+}
+
+*:focus-visible {
+    outline: 4px solid var(--cor-marca);
+    outline-offset: 4px;
+}
+
+.controle-estado {
+    position: absolute;
+    opacity: 0;
+    z-index: -1;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* ==========================================
+   3. BARRA DE ACESSIBILIDADE FIXA (TOPO)
+   ========================================== */
+.barra-acessibilidade {
+    background-color: var(--fundo-cartao);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 24px;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+}
+
+.recipiente-barra {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.logotipo {
+    font-weight: 800;
+    font-size: calc(var(--escala-fonte) * 1.3);
+    color: var(--cor-marca);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.grupo-controles {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.texto-rotulo-controle {
+    font-size: calc(var(--escala-fonte) * 0.95);
+    font-weight: bold;
+    color: var(--texto-principal);
+}
+
+.seletor-fonte {
+    display: inline-flex;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: 50px;
+    gap: 4px;
+}
+
+#alternador-contraste:checked ~ .barra-acessibilidade .seletor-fonte {
+    background-color: #333333;
+}
+
+.botao-fonte {
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 0.9);
+    border: 2px solid transparent;
+    transition: var(--transicao);
+    background: transparent;
+    color: var(--texto-principal);
+    text-align: center;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#fonte-normal:checked ~ .barra-acessibilidade label[for="fonte-normal"],
+#fonte-media:checked ~ .barra-acessibilidade label[for="fonte-media"],
+#fonte-grande:checked ~ .barra-acessibilidade label[for="fonte-grande"] {
+    background-color: var(--cor-marca);
+    color: #ffffff;
+}
+
+#alternador-contraste:checked ~ .barra-acessibilidade #fonte-normal:checked ~ .barra-acessibilidade label[for="fonte-normal"],
+#alternador-contraste:checked ~ .barra-acessibilidade #fonte-media:checked ~ .barra-acessibilidade label[for="fonte-media"],
+#alternador-contraste:checked ~ .barra-acessibilidade #fonte-grande:checked ~ .barra-acessibilidade label[for="fonte-grande"] {
+    background-color: var(--cor-marca);
+    color: #000000;
+}
+
+.rotulo-botao-contraste {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 2px solid var(--texto-principal);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 0.95);
+    transition: var(--transicao);
+    background-color: transparent;
+    color: var(--texto-principal);
+    min-height: 44px;
+}
+
+.rotulo-botao-contraste::before {
+    content: "◑";
+    font-size: 1.2em;
+}
+
+#alternador-contraste:checked ~ .barra-acessibilidade .rotulo-botao-contraste {
+    background-color: var(--cor-marca);
+    color: #000000;
+    border-color: var(--cor-marca);
+}
+
+/* ==========================================
+   4. SEÇÃO INÍCIO (BANNER + MODAL DE AJUDA)
+   ========================================== */
+.banner-principal {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    padding: 60px 24px;
+    text-align: center;
+    transition: var(--transicao);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+#alternador-contraste:checked ~ .banner-principal {
+    background: #111111;
+    border-bottom: 2px solid #ffffff;
+}
+
+.recipiente-banner {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.banner-principal h1 {
+    font-size: calc(var(--escala-fonte) * 2.3);
+    color: #0369a1;
+    margin-bottom: 16px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+#alternador-contraste:checked ~ .banner-principal h1 {
+    color: var(--cor-marca);
+}
+
+.banner-principal p {
+    font-size: calc(var(--escala-fonte) * 1.35);
+    color: #334155;
+    max-width: 700px;
+    margin: 0 auto 32px auto;
+}
+
+#alternador-contraste:checked ~ .banner-principal p {
+    color: var(--texto-secundario);
+}
+
+.botao-ajuda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-destaque-vermelho);
+    color: #ffffff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 1.25);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+    border: 3px solid transparent;
+    transition: var(--transicao);
+}
+
+.botao-ajuda:hover {
+    background-color: #a11818;
+    transform: scale(1.03);
+}
+
+#alternador-contraste:checked ~ .banner-principal .botao-ajuda {
+    background-color: var(--cor-marca);
+    color: #000000;
+    box-shadow: none;
+    border: 3px solid #ffffff;
+}
+
+.camada-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.caixa-modal {
+    background-color: var(--fundo-cartao);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 3px solid var(--cor-marca);
+    position: relative;
+    animation: deslizarModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes deslizarModal {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.titulo-modal {
+    font-size: calc(var(--escala-fonte) * 1.5);
+    color: var(--cor-destaque-vermelho);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#alternador-contraste:checked ~ .camada-modal .titulo-modal {
+    color: var(--cor-marca);
+}
+
+.texto-modal {
+    font-size: calc(var(--escala-fonte) * 1.15);
+    margin-bottom: 24px;
+    color: var(--texto-principal);
+}
+
+.text-recomendacao {
+    font-size: 0.95em; 
+    color: var(--texto-secundario);
+}
+
+.lista-telefones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cartao-telefone {
+    background-color: var(--fundo-principal);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.nome-telefone {
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 1.1);
+}
+
+.numero-telefone {
+    color: var(--cor-destaque-vermelho);
+    font-weight: 800;
+    font-size: calc(var(--escala-fonte) * 1.3);
+}
+
+#alternador-contraste:checked ~ .camada-modal .numero-telefone {
+    color: var(--cor-marca);
+}
+
+.botao-fechar-modal {
+    display: block;
+    background-color: var(--texto-principal);
+    color: var(--fundo-cartao);
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transicao);
+}
+
+.botao-fechar-modal:hover {
+    opacity: 0.9;
+}
+
+#gatilho-modal:checked ~ .camada-modal {
+    display: flex;
+}
+
+/* ==========================================
+   5. LAYOUT DE CONTEÚDO PRINCIPAL
+   ========================================== */
+.recipiente {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.cabecalho-secao {
+    border-bottom: 5px solid var(--cor-marca);
+    padding-bottom: 8px;
+    margin-bottom: 32px;
+    margin-top: 50px;
+}
+
+.titulo-secao {
+    font-size: calc(var(--escala-fonte) * 1.8);
+    color: var(--texto-principal);
+    font-weight: 800;
+}
+
+/* ==========================================
+   6. SEÇÃO: DICAS IMPORTANTES
+   ========================================== */
+.grade-dicas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .grade-dicas {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.cartao-dica {
+    background-color: var(--fundo-cartao);
+    border-radius: var(--raio-borda);
+    padding: 24px;
+    box-shadow: var(--sombra);
+    border-top: 8px solid var(--cor-marca);
+    transition: var(--transicao);
+}
+
+.cartao-dica:hover {
+    transform: translateY(-4px);
+}
+
+.numero-cartao-dica {
+    background-color: var(--cor-marca);
+    color: #ffffff88;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 1.15);
+    margin-bottom: 16px;
+}
+
+#alternador-contraste:checked ~ * .numero-cartao-dica {
+    color: #f70c0c9f;
+}
+
+.cartao-dica h3 {
+    font-size: calc(var(--escala-fonte) * 1.25);
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+}
+
+.cartao-dica p {
+    font-size: calc(var(--escala-fonte) * 1.05);
+    color: var(--texto-secundario);
+}
+
+/* ==========================================
+   7. SEÇÃO: DIREITOS NA INTERNET
+   ========================================== */
+.caixa-direitos {
+    background-color: var(--fundo-cartao);
+    border-radius: var(--raio-borda);
+    padding: 32px;
+    box-shadow: var(--sombra);
+    margin-top: 24px;
+}
+
+.bloco-texto-direitos {
+    margin-bottom: 24px;
+}
+
+.bloco-texto-direitos h3 {
+    font-size: calc(var(--escala-fonte) * 1.3);
+    color: var(--cor-marca);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bloco-texto-direitos p {
+    font-size: calc(var(--escala-fonte) * 1.1);
+    color: var(--texto-secundario);
+    margin-bottom: 8px;
+}
+
+.selo-lei {
+    display: inline-block;
+    background-color: rgba(57, 172, 230, 0.801);
+    color: var(--cor-marca);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+}
+
+#alternador-contraste:checked ~ * .selo-lei {
+    background-color: #43962e83;
+    color: #000000;
+}
+
+/* ==========================================
+   8. RODAPÉ
+   ========================================== */
+footer {
+    background-color: #111d31;
+    color: #9dc4eb;
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 60px;
+    transition: var(--transicao);
+}
+
+#alternador-contraste:checked ~ footer {
+    background-color: #4b0f0f;
+    border-top: 2px solid #ffffff;
+    color: #df5c5c;
+}
+
+footer p {
+    max-width: 600px;
+    margin: 0 auto 16px auto;
+    font-size: calc(var(--escala-fonte) * 1);
+}
+
+.logotipo-rodape {
+    font-weight: bold;
+    font-size: calc(var(--escala-fonte) * 1.3);
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+#alternador-contraste:checked ~ footer .logotipo-rodape {
+    color: var(--cor-marca);
+}

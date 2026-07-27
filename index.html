@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Segura - Guia Prático para a Melhor Idade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <input type="checkbox" id="alternador-contraste" class="controle-estado" aria-label="Ativar Alto Contraste">
+    
+    <input type="radio" id="fonte-normal" name="controle-tamanho-fonte" class="controle-estado" checked aria-label="Fonte normal">
+    <input type="radio" id="fonte-media" name="controle-tamanho-fonte" class="controle-estado" aria-label="Fonte média">
+    <input type="radio" id="fonte-grande" name="controle-tamanho-fonte" class="controle-estado" aria-label="Fonte grande">
+
+    <input type="checkbox" id="gatilho-modal" class="controle-estado" aria-label="Abrir modal de ajuda">
+
+    <header class="barra-acessibilidade" role="banner">
+        <div class="recipiente-barra">
+            <a href="#" class="logotipo" title="Ir para o início">
+                🛡️ Internet Segura
+            </a>
+            
+            <div class="grupo-controles" role="region" aria-label="Controles de Acessibilidade">
+                <label for="alternador-contraste" class="rotulo-botao-contraste" title="Clique para ativar cores de alto contraste" tabindex="0">
+                    Alto Contraste
+                </label>
+
+                <div class="controles-fonte">
+                    <span class="texto-rotulo-controle">Texto:</span>
+                    <div class="seletor-fonte">
+                        <label for="fonte-normal" class="botao-fonte" title="Texto tamanho normal" tabindex="0">A</label>
+                        <label for="fonte-media" class="botao-fonte" title="Aumentar texto um pouco" tabindex="0">A+</label>
+                        <label for="fonte-grande" class="botao-fonte" title="Aumentar texto bastante" tabindex="0">A++</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner-principal" id="inicio">
+        <div class="recipiente-banner">
+            <h1>Sua internet muito mais segura e tranquila</h1>
+            <p>Aprenda a reconhecer mensagens falsas, proteja suas compras e saiba onde conseguir ajuda imediata em caso de perigo.</p>
+            
+            <label for="gatilho-modal" class="botao-ajuda" tabindex="0">
+                🚨 Precisa de Ajuda? Clique Aqui!
+            </label>
+        </div>
+    </section>
+
+    <div class="camada-modal" role="dialog" aria-modal="true" aria-labelledby="id-titulo-modal">
+        <div class="caixa-modal">
+            <h2 class="titulo-modal" id="id-titulo-modal">⚠️ Canais Rápidos de Ajuda</h2>
+            <p class="texto-modal">Se você recebeu mensagens suspeitas, fez uma transferência por engano ou está se sentindo inseguro, ligue imediatamente para um desses números gratuitos:</p>
+            
+            <div class="lista-telefones">
+                <div class="cartao-telefone">
+                    <span class="nome-telefone">Polícia Militar (Urgências)</span>
+                    <span class="numero-telefone">190</span>
+                </div>
+                <div class="cartao-telefone">
+                    <span class="nome-telefone">Disque Denúncia (Golpes)</span>
+                    <span class="numero-telefone">181</span>
+                </div>
+                <div class="cartao-telefone">
+                    <span class="nome-telefone">Procon (Problemas com Lojas)</span>
+                    <span class="numero-telefone">151</span>
+                </div>
+            </div>
+
+            <p class="texto-modal text-recomendacao"><strong>💡 Recomendação:</strong> Caso ache que caiu em um golpe financeiro, ligue imediatamente para o número de atendimento ao cliente impresso atrás do seu cartão bancário para que eles possam bloquear a conta.</p>
+
+            <label for="gatilho-modal" class="botao-fechar-modal" tabindex="0">Entendido, Voltar para o Guia</label>
+        </div>
+    </div>
+
+    <main class="recipiente">
+
+        <section id="dicas" aria-labelledby="cabecalho-dicas">
+            <div class="cabecalho-secao">
+                <h2 id="cabecalho-dicas" class="titulo-secao">💡 Dicas Importantes</h2>
+            </div>
+
+            <div class="grade-dicas">
+                <div class="cartao-dica">
+                    <span class="numero-cartao-dica">1</span>
+                    <h3>Desconfie de Links</h3>
+                    <p>Nunca clique em links azuis enviados por números desconhecidos no WhatsApp. Eles podem instalar vírus invisíveis no seu aparelho.</p>
+                </div>
+
+                <div class="cartao-dica">
+                    <span class="numero-cartao-dica">2</span>
+                    <h3>Suas Senhas são Segredos</h3>
+                    <p>Banco nenhum ou parente de verdade vai pedir suas senhas de acesso por mensagem. Se pedirem, é golpe!</p>
+                </div>
+
+                <div class="cartao-dica">
+                    <span class="numero-cartao-dica">3</span>
+                    <h3>Ligue para Confirmar</h3>
+                    <p>Se um parente mandar mensagem dizendo que mudou de número e pedindo dinheiro, ligue de viva voz no número antigo para tirar a prova.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="direitos" aria-labelledby="cabecalho-direitos">
+            <div class="cabecalho-secao">
+                <h2 id="cabecalho-direitos" class="titulo-secao">⚖️ Seus Direitos na Internet</h2>
+            </div>
+            <div class="caixa-direitos">
+                <div class="bloco-texto-direitos">
+                    <span class="selo-lei">LGPD - Lei Geral de Proteção de Dados</span>
+                    <h3>Seus dados são seus</h3>
+                    <p>Você tem o direito de saber quais empresas guardam seu nome, telefone e CPF, além de poder exigir que apaguem essas informações se desejar.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="logotipo-rodape">🛡️ Internet Segura</div>
+        <p>Guia Prático de Acessibilidade para a Melhor Idade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
